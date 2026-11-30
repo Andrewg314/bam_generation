@@ -49,12 +49,11 @@ random realizations.
 
 `main()` reads the command-line options and calls `generate_bam1(N, seed)`, which grows the aggregate one monomer at a time:
  
-1. **Start the cluster.** Monomer 1 is placed at the origin. Monomer 2 is placed touching it, in a direction from `random_unit_vector`. Each monomer's index is stored in a spatial grid with `add_to_grid`, so later neighbor searches with `nearby_indices` only check nearby spheres.
-2. **Fire a new monomer.** The cluster's current radius is estimated from its center of mass. `first_collision` picks a random direction and a random aim point on a disk wide enough to cover the cluster, then uses `ray_sphere_first_hit` to find the first sphere the incoming monomer would hit. This gives the first-contact sphere `j` and the contact position `p_first`.
-3. **Roll to a second contact.** `choose_migration` looks at every sphere within distance 4 of the first-contact sphere. For each one, `migration_candidates` finds the spots where the new monomer would touch both spheres. The candidates are sorted by rolling distance, and the first one that overlaps no other sphere at its final position, and whose rolling path is clear (`path_is_clear`, sampled with `arc_points`), is chosen.
-4. **Retry if needed.** If no valid roll exists, a new trajectory is fired, up to 200 times. If all of them fail, a `RuntimeError` asks you to try a different seed.
-5. **Place the monomer** at its final position, add it to the grid, and repeat from step 2 until there are `N` monomers. Progress is printed every 1024 monomers.
-6. **Finish.** `main()` computes the porosity with `porosity`, writes the file with `write_fastmm`, and prints a summary.
+1. **Start the cluster**: Monomer 1 is placed at the origin. Monomer 2 is placed touching it, in a direction from `random_unit_vector`. Each monomer's index is stored in a spatial grid with `add_to_grid`, so later neighbor searches with `nearby_indices` only check nearby spheres.
+2. **Fire a new monomer**: The cluster's current radius is estimated from its center of mass. `first_collision` picks a random direction and a random aim point on a disk wide enough to cover the cluster, then uses `ray_sphere_first_hit` to find the first sphere the incoming monomer would hit. This gives the first-contact sphere `j` and the contact position `p_first`.
+3. **Roll to a second contact**: `choose_migration` looks at every sphere within distance 4 of the first-contact sphere. For each one, `migration_candidates` finds the spots where the new monomer would touch both spheres. The candidates are sorted by rolling distance, and the first one that overlaps no other sphere at its final position, and whose rolling path is clear (`path_is_clear`, sampled with `arc_points`), is chosen. If no valid roll exists, a new trajectory is fired, up to 200 times. If all of them fail, a `RuntimeError` asks you to try a different seed.
+4. Place the monomer at its final position, add it to the grid, and repeat from step 2 until there are `N` monomers. Progress is printed every 1024 monomers.
+5. `main()` computes the porosity with `porosity`, writes the file with `write_fastmm`, and prints a summary.
 
 ### How to run
 
