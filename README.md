@@ -1,1 +1,1 @@
-BAM Generation Documentation
+BAM Generation
