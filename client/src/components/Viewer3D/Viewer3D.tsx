@@ -472,7 +472,6 @@ export default function Viewer3D({ data, toolbar }: Props) {
             <span>{legend.hi}</span>
           </div>
         </div>
-        <div className="help">drag: rotate · shift-drag: pan · scroll: zoom</div>
         <div ref={tipRef} className="tooltip" />
       </div>
     </div>
