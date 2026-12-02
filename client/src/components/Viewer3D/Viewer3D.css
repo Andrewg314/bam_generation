@@ -1,0 +1,59 @@
+/* Controls on top; the canvas fills the rest of the height. */
+.viewer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.viewer .stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.viewer canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+/* Colour legend, bottom left of the canvas. */
+.viewer .legend {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  pointer-events: none;
+}
+
+.viewer .legend-bar {
+  width: 180px;
+  height: 10px;
+}
+
+.viewer .legend-ends {
+  display: flex;
+  justify-content: space-between;
+  width: 180px;
+}
+
+/* Mouse help, bottom right of the canvas. */
+.viewer .help {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  pointer-events: none;
+}
+
+/* Hover tooltip.  A background is needed so the text stays readable
+   over the spheres. */
+.viewer .tooltip {
+  position: absolute;
+  display: none;
+  pointer-events: none;
+  background: white;
+  border: 1px solid gray;
+  padding: 4px;
+  white-space: nowrap;
+  z-index: 1;
+}

@@ -1,2 +1,7 @@
 .vscode/
+# Python
+__pycache__/
+*.pyc
 .venv/
+*.dat
+client/public/data/
