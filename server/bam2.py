@@ -29,6 +29,7 @@ random realizations.
 """
 
 import argparse
+import os
 import math
 import random
 
@@ -146,6 +147,10 @@ def choose_second_migration(c1_index, c2_index, q, centers, grid):
     return None, None
 
 
+# Generated aggregates go in server/data/, next to this script.
+DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+
+
 def generate_bam2(N, seed=1, on_fail="stay"):
     if N < 2:
         raise ValueError("N must be at least 2.")
@@ -216,7 +221,7 @@ def main():
     ap.add_argument("--size-parameter", type=float, default=1.0)
     ap.add_argument("--scale", type=float, default=1.0)
     ap.add_argument("--on-fail", choices=["stay", "retry"], default="stay")
-    ap.add_argument("--output", default="BAM2_32768_FASTMM.dat")
+    ap.add_argument("--output", default=os.path.relpath(os.path.join(DATA_DIR, "BAM2_32768_FASTMM.dat")))
     args = ap.parse_args()
 
     centers, n_stay, n_retry = generate_bam2(args.N, args.seed, args.on_fail)

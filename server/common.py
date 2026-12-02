@@ -12,6 +12,7 @@ their centers are CONTACT = 2.0 apart.
 """
 
 import math
+import os
 from collections import defaultdict
 
 import numpy as np
@@ -337,6 +338,11 @@ def min_separation(centers):
 
 
 def write_fastmm(filename, centers, size_parameter=1.0, scale=1.0):
+    # Create the output folder (e.g. data/) if it does not exist yet.
+    folder = os.path.dirname(filename)
+    if folder:
+        os.makedirs(folder, exist_ok=True)
+
     with open(filename, "w") as f:
         for p in centers:
             p = p * scale

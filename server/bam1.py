@@ -25,12 +25,17 @@ random realizations.
 """
 
 import argparse
+import os
 import random
 
 import numpy as np
 
 from common import (CONTACT, add_to_grid, choose_migration, first_collision,
                     new_grid, print_summary, random_unit_vector, write_fastmm)
+
+
+# Generated aggregates go in server/data/, next to this script.
+DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 
 
 def generate_bam1(N, seed=1):
@@ -86,7 +91,7 @@ def main():
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--size-parameter", type=float, default=1.0)
     ap.add_argument("--scale", type=float, default=1.0)
-    ap.add_argument("--output", default="BAM1_32768_FASTMM.dat")
+    ap.add_argument("--output", default=os.path.relpath(os.path.join(DATA_DIR, "BAM1_32768_FASTMM.dat")))
     args = ap.parse_args()
 
     centers = generate_bam1(args.N, args.seed)
